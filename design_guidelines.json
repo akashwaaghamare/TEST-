@@ -1,0 +1,157 @@
+{
+  "app_name": "AgroMotor GSM Controller",
+  "personality": "7 Dark-First Utility",
+  "personality_one_liner": "A high-contrast, tactical command center designed for rapid scanning and reliable field operations.",
+  "color": {
+    "surface": "#101114",
+    "onSurface": "#F7F7F8",
+    "surfaceSecondary": "#1C1E22",
+    "onSurfaceSecondary": "#B3B6BD",
+    "surfaceTertiary": "#292C31",
+    "onSurfaceTertiary": "#9A9FA6",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#101114",
+    "brand": "#E65100",
+    "brandPrimary": "#FF6B35",
+    "onBrandPrimary": "#101114",
+    "brandSecondary": "#D84315",
+    "onBrandSecondary": "#F7F7F8",
+    "brandTertiary": "#4A2311",
+    "onBrandTertiary": "#FF8C66",
+    "success": "#00E676",
+    "onSuccess": "#0B2818",
+    "warning": "#FFC400",
+    "onWarning": "#2B2000",
+    "error": "#FF3B30",
+    "onError": "#FFE5E5",
+    "info": "#2196F3",
+    "onInfo": "#0D1C2A",
+    "border": "#292C31",
+    "borderStrong": "#3A3F47",
+    "divider": "#1F2227"
+  },
+  "typography": {
+    "displayFontFamily": "Barlow Condensed",
+    "textFontFamily": "IBM Plex Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room for readability in harsh conditions. Intentional padding, cards fill horizontal space. No tight clusters.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "MaterialCommunityIcons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use solid surfaceSecondary or surfaceTertiary for elevated elements to maintain high contrast and clarity."
+    ],
+    "dont's": [
+      "Avoid glassmorphism. Dark-First utility needs raw performance and clarity, no stylistic blur on data screens."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Dashboard",
+      "purpose": "Primary command and live status overview of the motor.",
+      "states": {
+        "loading": "Centered large industrial spinner with 'Connecting to GSM...' text.",
+        "empty": "N/A - Always shows status even if offline.",
+        "error": "Offline indicator with 'GSM Module Unreachable' and a Retry connection button."
+      },
+      "layout": "Hero card at top featuring motor coil image backdrop, 3-stop vertical gradient scrim (transparent to 80% surfaceInverse), and live Amps gauge overlapping the bottom area. Below hero: Stacked modules for GSM signal, Auto-switch toggles. Sticky primary CTA at bottom ('START MOTOR' / 'STOP MOTOR') pinned above home indicator."
+    },
+    {
+      "name": "Logs",
+      "purpose": "Activity history showing SMS commands, timer triggers, and errors.",
+      "states": {
+        "loading": "Skeleton list rows.",
+        "empty": "Illustration of a clipboard/log + 'No motor activity recorded yet.'",
+        "error": "Text 'Failed to load logs' + Retry CTA."
+      },
+      "layout": "Sticky segmented control at top (All, SMS, Timer, Errors). Scrollable list below. List items have minimum 56pt height, left-aligned leading icon in brandTertiary container, title, timestamp, and a thin border divider."
+    },
+    {
+      "name": "Timers",
+      "purpose": "Schedule future motor start/stop events.",
+      "states": {
+        "loading": "Skeleton timer cards.",
+        "empty": "Illustration of a clock + 'No active timers.' + Primary CTA.",
+        "error": "Text 'Could not fetch timers' + Retry CTA."
+      },
+      "layout": "Grid or stack of active timer cards. Each card uses surfaceSecondary, showing time remaining in Barlow Condensed, and a toggle to enable/disable. Sticky FAB at bottom right (+ Add Timer) tinted with brandPrimary."
+    },
+    {
+      "name": "Settings",
+      "purpose": "Configure GSM module numbers, SMS codes, and protection limits.",
+      "states": {
+        "loading": "Skeleton inputs.",
+        "empty": "N/A",
+        "error": "Text 'Failed to load configuration' + Retry CTA."
+      },
+      "layout": "Hero header with circuit board image backdrop + gradient scrim. Below: Single column form layout. Labels above inputs. Grouped sections (GSM Phone Number, SMS Command Codes, Protection Thresholds). Sticky 'Save Configuration' button at bottom inside KeyboardAvoidingView."
+    }
+  ],
+  "images": {
+    "dashboard_hero": {
+      "url": "https://images.unsplash.com/photo-1692719094491-2746e82a8595?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZWxlY3RyaWMlMjBtb3RvciUyMG1hY2hpbmV8ZW58MHx8fHwxNzgxMDA5MTQzfDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1692719094491-2746e82a8595?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZWxlY3RyaWMlMjBtb3RvciUyMG1hY2hpbmV8ZW58MHx8fHwxNzgxMDA5MTQzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Industrial electric motor coil close up"
+    },
+    "settings_hero": {
+      "url": "https://images.unsplash.com/photo-1642229407991-e28d009cb968?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxjaXJjdWl0JTIwYm9hcmQlMjBnc20lMjBtb2R1bGUlMjBpb3R8ZW58MHx8fHwxNzgxMDA5MTQzfDA&ixlib=rb-4.1.0&q=85",
+      "dark": "https://images.unsplash.com/photo-1642229407991-e28d009cb968?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwyfHxjaXJjdWl0JTIwYm9hcmQlMjBnc20lMjBtb2R1bGUlMjBpb3R8ZW58MHx8fHwxNzgxMDA5MTQzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Electronic GSM circuit board"
+    }
+  },
+  "haptics": {
+    "events": {
+      "primary_button_press": "impactLight",
+      "tab_change": "selection",
+      "toggle_switch": "impactLight",
+      "timer_add": "notificationSuccess",
+      "motor_start": "impactHeavy",
+      "motor_stop": "impactMedium"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the '7 Dark-First Utility' personality constraints. Do not use blur/glassmorphism; prefer solid surfaceSecondary with borders for elevation.",
+    "Use MaterialCommunityIcons uniformly throughout the app (e.g., 'engine', 'flash', 'water-pump', 'access-point'). Ensure weights match (filled/active vs outlined/inactive for tabs).",
+    "On the Dashboard hero card, you MUST layer a vertical linear gradient scrim (from transparent to at least 80% surfaceInverse or surface) over the motor image, placing the text/gauges in the bottom 30-40% where the contrast is highest.",
+    "Ensure the primary 'START/STOP' action on the dashboard is large, bold, and sticky pinned at the bottom above the safe area, avoiding the scroll flow.",
+    "Typography: Use Barlow Condensed for all metrics, numbers, and display headings to emphasize the tactical/industrial feel, paired with IBM Plex Sans for general body text and labels.",
+    "Never use indigo, blue, or purple shades anywhere. Fall back to the brandPrimary (FF6B35) and deep slate hues provided in the palette.",
+    "Ensure forms in settings have labels placed above inputs (no floating labels) and use a clear, single-column layout with a pinned bottom Submit button."
+  ]
+}
