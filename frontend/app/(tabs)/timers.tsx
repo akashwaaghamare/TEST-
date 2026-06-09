@@ -6,6 +6,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Switch,
   Text,
@@ -231,6 +232,10 @@ export default function Timers() {
           <View style={[styles.sheet, { paddingBottom: insets.bottom + SPACING.lg }]} testID="add-timer-sheet">
             <View style={styles.sheetHandle} />
             <Text style={styles.sheetTitle}>NEW TIMER</Text>
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+            >
 
             <Text style={styles.label}>Label (optional)</Text>
             <TextInput
@@ -281,6 +286,7 @@ export default function Timers() {
             >
               <Text style={styles.submitBtnText}>CREATE TIMER</Text>
             </Pressable>
+            </ScrollView>
           </View>
         </KeyboardAvoidingView>
       </Modal>
